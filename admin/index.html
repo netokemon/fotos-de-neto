@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Fotos de Neto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500&display=swap">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="brand-title" id="brand-title">Fotos de Neto</span>
+      <span class="brand-tag">painel</span>
+    </div>
+    <div class="bar-actions">
+      <a class="btn" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+      <button class="btn" type="button" id="open-settings">Configurações</button>
+      <button class="btn primary" type="button" id="open-publish">Publicar</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Álbuns">
+      <h2 class="label">Álbuns</h2>
+      <ul class="albums" id="albums"></ul>
+      <form class="album-form" id="album-form" autocomplete="off">
+        <input name="name" placeholder="Novo álbum" maxlength="60" aria-label="Nome do novo álbum" required>
+        <button class="btn" type="submit" aria-label="Criar álbum">+</button>
+      </form>
+      <p class="hint sidebar-hint">Arraste uma foto até um álbum para movê-la.</p>
+    </aside>
+
+    <main class="main">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden>
+        <span class="dropzone-title">Arraste fotos para cá ou <u>clique para escolher</u></span>
+        <span class="hint">JPEG, PNG, WebP, TIFF ou AVIF · vão para: <strong id="drop-target">Sem álbum</strong></span>
+      </label>
+      <ul class="uploads" id="uploads" aria-live="polite"></ul>
+
+      <div class="toolbar">
+        <div>
+          <h1 class="view-title" id="view-title">Todas as fotos</h1>
+          <p class="hint" id="view-hint">Arraste para mudar a ordem · clique para editar</p>
+        </div>
+        <button class="btn small" type="button" id="sort-date">Ordenar por data</button>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="empty" hidden>Nenhuma foto aqui ainda.</p>
+    </main>
+
+    <aside class="editor" id="editor" aria-label="Editar foto" hidden></aside>
+  </div>
+
+  <dialog id="settings">
+    <form id="settings-form" method="dialog">
+      <div class="dialog-body">
+        <h2 class="dialog-title">Configurações</h2>
+        <label class="field"><span>Nome do site</span><input name="title" maxlength="80" required></label>
+        <label class="field"><span>Subtítulo (opcional)</span><input name="tagline" maxlength="160" placeholder="Fotografia de rua, viagens e noite"></label>
+        <label class="field"><span>Texto da página “Sobre” (deixe vazio para esconder)</span><textarea name="about" rows="5" maxlength="6000"></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>E-mail de contato</span><input name="email" type="email" maxlength="120"></label>
+          <label class="field"><span>Instagram</span><input name="instagram" maxlength="120" placeholder="@seuusuario"></label>
+        </div>
+        <label class="field"><span>Outro link (opcional)</span><input name="website" type="url" maxlength="300" placeholder="https://"></label>
+        <hr>
+        <label class="field">
+          <span>ID do projeto Firebase</span>
+          <input name="firebaseProject" maxlength="40" placeholder="fotos-de-neto-a1b2c" spellcheck="false" autocapitalize="off">
+          <small class="hint">Em console.firebase.google.com → seu projeto → Configurações do projeto → “ID do projeto”.</small>
+        </label>
+        <p class="form-error" id="settings-error" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn" type="button" value="cancel" data-close>Cancelar</button>
+        <button class="btn primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="publish">
+    <div class="dialog-body">
+      <h2 class="dialog-title">Publicar site</h2>
+      <div id="publish-intro"></div>
+      <pre class="log" id="publish-log" hidden></pre>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" type="button" data-close>Fechar</button>
+      <button class="btn primary" type="button" id="publish-run">Publicar agora</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

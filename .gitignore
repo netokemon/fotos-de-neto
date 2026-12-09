@@ -1,0 +1,7 @@
+node_modules/
+# Originais e banco privado (tem GPS das fotos): faça backup, mas não publique no GitHub
+content/
+*.tmp
+.firebase/
+firebase-debug.log
+.claude/
