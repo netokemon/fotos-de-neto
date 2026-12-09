@@ -37,7 +37,8 @@ Abra **http://localhost:3000/admin** (painel) e **http://localhost:3000** (prév
 - **Ordem:** arraste as fotos na grade. A ordem do painel é a ordem do site. "Ordenar por data" organiza a lista aberta da mais recente para a mais antiga.
 - **Editar:** clique numa foto para dar título e descrição. Salva sozinho.
 - **Ocultar:** a foto some do site e nem é enviada na publicação, mas continua no painel.
-- **Configurações:** nome do site, subtítulo, texto do "Sobre", e-mail, Instagram e o ID do projeto Firebase.
+- **Configurações:** nome do site, subtítulo, texto do "Sobre", e-mail, Instagram, Spotify e o ID do projeto Firebase.
+- **Spotify:** no Spotify, abra o álbum, playlist ou música, vá em ··· → Compartilhar e copie o link (ou o código de "Incorporar") e cole em Configurações. O player aparece no fim das páginas do site. Deixe o campo vazio para tirar.
 
 Formatos aceitos: JPEG, PNG, WebP, TIFF e AVIF, até 80 MB por arquivo. **HEIC do iPhone não é suportado.** Exporte como JPEG, ou no iPhone use Ajustes → Câmera → Formatos → "Mais Compatível".
 

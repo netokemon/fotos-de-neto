@@ -598,7 +598,7 @@ function sendFile(file, album, row) {
 
 // ---------- configurações ----------
 
-const SITE_FIELDS = ['title', 'tagline', 'about', 'email', 'instagram', 'website'];
+const SITE_FIELDS = ['title', 'tagline', 'about', 'email', 'instagram', 'website', 'spotify'];
 
 $('open-settings').addEventListener('click', () => {
   const form = $('settings-form');

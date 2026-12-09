@@ -133,6 +133,30 @@ function renderChrome() {
   $('share-site').addEventListener('click', () => share(location.href.split('#')[0], state.title));
 
   $('footer').textContent = `© ${new Date().getFullYear()} ${state.title}`;
+  renderMusic(site.spotify);
+}
+
+// Player do Spotify. O painel guarda só o link limpo; aqui ele é conferido de novo
+// e o endereço do player é montado do zero.
+const SPOTIFY = /^https:\/\/open\.spotify\.com\/(album|playlist|track|artist|show|episode)\/([A-Za-z0-9]{22})$/;
+function renderMusic(link) {
+  const match = SPOTIFY.exec(link ?? '');
+  const box = $('music');
+  box.hidden = !match;
+  if (!match) {
+    box.replaceChildren();
+    return;
+  }
+  const [, type, id] = match;
+  box.replaceChildren(
+    h('iframe', {
+      src: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator`,
+      title: 'Player do Spotify',
+      height: type === 'track' || type === 'episode' ? 152 : 352, // mesmas alturas do gerador do Spotify
+      allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
+      loading: 'lazy',
+    }),
+  );
 }
 
 function setNav(key) {

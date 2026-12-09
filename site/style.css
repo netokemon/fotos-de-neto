@@ -4,15 +4,13 @@
   --muted: #8f8f8f;
   --line: #e8e8e8;
   --gap: 5px;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  --display: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 html.lb-open { overflow: hidden; }
-body { margin: 0; background: #fff; color: var(--text); font: 15px/1.6 var(--sans); }
+body { margin: 0; background: #fff; color: var(--text); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -23,16 +21,17 @@ button { font: inherit; color: inherit; }
 .site-header { padding: 72px 20px 40px; text-align: center; }
 .site-title {
   margin: 0;
-  font: 500 clamp(30px, 4.2vw, 42px)/1.1 var(--display);
-  letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
+  font: 600 clamp(24px, 3.4vw, 34px)/1.1 var(--font);
+  letter-spacing: .18em; text-indent: .18em; /* o indent equilibra o espaço extra da última letra */
+  color: var(--ink);
 }
 .site-title a { text-decoration: none; }
-.tagline { margin: 12px 0 0; font: 12px var(--mono); color: var(--muted); }
+.tagline { margin: 12px 0 0; font: 13px var(--font); color: var(--muted); }
 
 .site-nav ul {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
   margin: 38px auto 0; padding: 0; list-style: none; row-gap: 8px;
-  font: 11.5px/1.4 var(--mono); max-width: 900px;
+  font: 500 12.5px/1.4 var(--font); max-width: 900px;
 }
 .site-nav li + li::before { content: "–"; margin: 0 14px; color: #cfcfcf; }
 .site-nav a { color: #6f6f6f; text-decoration: none; padding: 2px 0; transition: color .15s; }
@@ -45,7 +44,7 @@ button { font: inherit; color: inherit; }
 .social { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 20px; color: #a3a3a3; }
 .social a, .social button {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px;
-  border: 0; background: none; color: inherit; font: 11px var(--mono); text-decoration: none; cursor: pointer;
+  border: 0; background: none; color: inherit; font: 12px var(--font); text-decoration: none; cursor: pointer;
   transition: color .15s;
 }
 .social a:hover, .social button:hover { color: var(--ink); }
@@ -67,22 +66,27 @@ button { font: inherit; color: inherit; }
 .tile-caption {
   position: absolute; inset: auto 0 0 0; padding: 32px 12px 10px;
   background: linear-gradient(transparent, rgba(0, 0, 0, .55));
-  color: #fff; font: 11px/1.4 var(--mono); letter-spacing: .02em;
+  color: #fff; font: 500 12px/1.4 var(--font);
   opacity: 0; transition: opacity .25s;
 }
 .tile:hover .tile-caption, .tile:focus-visible .tile-caption { opacity: 1; }
 .tile:focus-visible { outline-offset: 2px; }
 
-.empty { padding: 48px 0; text-align: center; font: 12px var(--mono); color: var(--muted); }
+.empty { padding: 48px 0; text-align: center; font: 13px var(--font); color: var(--muted); }
 
 /* ---------- sobre ---------- */
 
 .about { max-width: 620px; margin: 0 auto; font-size: 16px; line-height: 1.8; }
 .about p { margin: 0 0 1.2em; white-space: pre-line; }
-.about-contact { margin-top: 2.4em; padding-top: 1.4em; border-top: 1px solid var(--line); font: 12px/2 var(--mono); }
+.about-contact { margin-top: 2.4em; padding-top: 1.4em; border-top: 1px solid var(--line); font: 13.5px/2 var(--font); }
 .about-contact a { color: var(--ink); }
 
-.site-footer { padding: 0 20px 48px; text-align: center; font: 11px var(--mono); color: #b0b0b0; }
+/* ---------- música ---------- */
+
+.music { max-width: 680px; margin: 0 auto 56px; padding: 0 20px; }
+.music iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #f3f3f3; }
+
+.site-footer { padding: 0 20px 48px; text-align: center; font: 12px var(--font); color: #b0b0b0; }
 
 /* ---------- lightbox ---------- */
 
@@ -119,15 +123,15 @@ button { font: inherit; color: inherit; }
   height: 100vh; height: 100dvh; overflow-y: auto;
   padding: 72px 32px 28px; border-left: 1px solid var(--line);
 }
-.lb-album { margin: 0 0 10px; font: 11px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lb-album { margin: 0 0 10px; font: 500 11px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .lb-album:empty { display: none; }
-.lb-title { margin: 0 0 14px; font: 500 26px/1.2 var(--display); letter-spacing: .02em; color: var(--ink); }
+.lb-title { margin: 0 0 14px; font: 600 24px/1.25 var(--font); letter-spacing: -.015em; color: var(--ink); }
 .lb-title.is-untitled { color: #bdbdbd; }
 .lb-desc { margin: 0 0 26px; font-size: 14.5px; line-height: 1.65; white-space: pre-line; }
 .lb-meta {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 18px;
   margin: 0; padding-top: 22px; border-top: 1px solid var(--line);
-  font: 12px/1.45 var(--mono);
+  font: 13px/1.45 var(--font); font-variant-numeric: tabular-nums;
 }
 .lb-meta dt { color: var(--muted); white-space: nowrap; }
 .lb-meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
@@ -136,14 +140,14 @@ button { font: inherit; color: inherit; }
 .lb-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   margin-top: auto; padding-top: 32px;
-  font: 11px var(--mono); color: var(--muted);
+  font: 12px var(--font); color: var(--muted);
 }
 .lb-link { padding: 4px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .lb-link:hover { color: var(--ink); }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 60;
-  padding: 8px 14px; border-radius: 4px; background: var(--ink); color: #fff; font: 12px var(--mono);
+  padding: 8px 14px; border-radius: 4px; background: var(--ink); color: #fff; font: 13px var(--font);
   opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .2s, transform .2s;
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }

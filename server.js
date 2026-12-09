@@ -166,13 +166,28 @@ api.put('/albums/order', async (req, res) => {
 
 // ---------- configurações ----------
 
+// Aceita o link, o URI (spotify:album:...) ou o código <iframe> que o Spotify gera,
+// e guarda só o link limpo. O site monta o player a partir dele: nenhum HTML colado vai para a página.
+const SPOTIFY = /(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?|spotify:)(album|playlist|track|artist|show|episode)[/:]([A-Za-z0-9]{22})/;
+function spotifyLink(value) {
+  const input = text(value, 2000).trim();
+  if (!input) return '';
+  const match = SPOTIFY.exec(input);
+  if (!match) {
+    throw new HttpError(400, 'Não reconheci o Spotify. Cole o link (Compartilhar → Copiar link) ou o código de incorporação.');
+  }
+  return `https://open.spotify.com/${match[1]}/${match[2]}`;
+}
+
 api.patch('/site', async (req, res) => {
   const body = req.body ?? {};
   const limits = { title: 80, tagline: 160, about: 6000, email: 120, instagram: 120, website: 300 };
+  const spotify = 'spotify' in body ? spotifyLink(body.spotify) : undefined;
   const site = await store.mutate((db) => {
     for (const [key, max] of Object.entries(limits)) {
       if (key in body) db.site[key] = text(body[key], max).trim();
     }
+    if (spotify !== undefined) db.site.spotify = spotify;
     if (!db.site.title) db.site.title = 'Fotos de Neto';
     return db.site;
   });
